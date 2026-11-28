@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Credify: a secure digital identity vault</title>
+  <meta name="description" content="Store identity documents encrypted on IPFS, anchor a SHA-256 fingerprint on chain, and share through expiring, revocable links.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#050505">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23b3121b'/%3E%3Cpath d='M16 7l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9v-6z' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="app"><div class="skeleton" role="status" aria-label="Loading"><div class="sk w50"></div><div class="sk w70"></div></div></div>
+  <div id="toasts" class="toasts" aria-live="polite" aria-atomic="false"></div>
+  <noscript><p>Credify needs JavaScript to run.</p></noscript>
+
+  <!-- Landing page markup (static; no dynamic data is injected into it). -->
+  <template id="tpl-landing">
+    <header class="nav glass" id="nav">
+      <div class="container nav-in">
+        <a class="logo" href="#/" aria-label="Credify home"><span class="logo-mark" data-icon="shield"></span>Credify</a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#/">Home</a>
+          <a href="#/features">Features</a>
+          <a href="#/how">How it works</a>
+          <a href="#/about">About</a>
+          <a href="#/contact">Contact</a>
+        </nav>
+        <div class="nav-cta">
+          <a class="btn ghost" href="#/login" data-guest>Log in</a>
+          <a class="btn primary" href="#/signup" data-guest>Get started</a>
+          <a class="btn primary" href="#/app" data-member hidden>Open vault</a>
+        </div>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span data-icon="menu"></span></button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <span class="eyebrow"><span class="dot"></span>Encrypted storage. Verifiable integrity.</span>
+            <h1>Your documents, sealed and provable.</h1>
+            <p class="lead">Keep IDs, certificates and marksheets encrypted on IPFS. Anchor a SHA-256 fingerprint on an EVM chain from your own wallet. Share through links that expire and can be revoked.</p>
+            <div class="hero-actions">
+              <a class="btn primary lg" href="#/signup" data-guest>Create your vault</a>
+              <a class="btn primary lg" href="#/app" data-member hidden>Open your vault</a>
+              <a class="btn lg" href="#/how">See how it works</a>
+            </div>
+            <p class="hero-note">Anchoring proves a file existed unchanged at a point in time. It does not prove the file is genuine.</p>
+          </div>
+          <div class="preview glass" aria-hidden="true">
+            <div class="preview-bar"><i></i><i></i><i></i><span>Interface preview</span></div>
+            <div class="preview-body">
+              <div class="preview-rail"><b></b><b></b><b></b><b></b></div>
+              <div class="preview-main">
+                <div class="preview-stats"><div><span class="ph w40"></span><span class="ph w60"></span></div><div><span class="ph w40"></span><span class="ph w60"></span></div><div><span class="ph w40"></span><span class="ph w60"></span></div></div>
+                <div class="preview-rows">
+                  <div class="preview-row"><b></b><div><span class="ph w60"></span><span class="ph w30"></span></div></div>
+                  <div class="preview-row"><b></b><div><span class="ph w80"></span><span class="ph w40"></span></div></div>
+                  <div class="preview-row"><b></b><div><span class="ph w40"></span><span class="ph w30"></span></div></div>
+                </div>
+                <div class="preview-legend">
+                  <span class="badge"><span data-icon="info"></span>Not anchored</span>
+                  <span class="badge warn"><span data-icon="clock"></span>Pending</span>
+                  <span class="badge ok"><span data-icon="check"></span>Anchored (block N)</span>
+                  <span class="badge err"><span data-icon="alert"></span>Failed</span>
+                </div>
+              </div>
+            </div>
+            <div class="preview-cap">Layout preview with placeholder shapes. Document states shown are the four the app reports.</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="trust"><div class="container trust-in">
+        <span><span data-icon="lock"></span>AES-256-GCM, per-file keys</span>
+        <span><span data-icon="hash"></span>SHA-256 fingerprints</span>
+        <span><span data-icon="file"></span>Private IPFS via Pinata</span>
+        <span><span data-icon="chain"></span>EVM anchoring</span>
+        <span><span data-icon="clock"></span>Expiring, revocable links</span>
+      </div></div>
+
+      <section class="section" id="features">
+        <div class="container">
+          <div class="section-head"><span class="kicker">Features</span><h2>Built around what you can actually verify.</h2><p>Every status in Credify comes from a real result: a stored hash, a server-verified transaction, a recorded access.</p></div>
+          <div class="grid-3">
+            <article class="card lift feature"><div class="ico-wrap"><span data-icon="lock"></span></div><h3>Encrypted before it leaves</h3><p>Each file is encrypted with its own AES-256-GCM key before upload. Only ciphertext and a random object name reach Pinata.</p></article>
+            <article class="card lift feature"><div class="ico-wrap"><span data-icon="chain"></span></div><h3>On-chain anchoring</h3><p>Anchor a document's SHA-256 with your wallet. The server confirms the transaction and its event itself before showing it as anchored.</p></article>
+            <article class="card lift feature"><div class="ico-wrap"><span data-icon="link"></span></div><h3>Expiring share links</h3><p>Create links from one hour to thirty days. The token is shown once and stored only as a hash.</p></article>
+            <article class="card lift feature"><div class="ico-wrap"><span data-icon="check"></span></div><h3>Verify in the browser</h3><p>Recipients need no account. Their browser hashes the download and compares it with the record and the chain.</p></article>
+            <article class="card lift feature"><div class="ico-wrap"><span data-icon="wallet"></span></div><h3>Wallet-linked identity</h3><p>Link MetaMask by signing a one-time message. No gas, no transaction. One wallet per account.</p></article>
+            <article class="card lift feature"><div class="ico-wrap"><span data-icon="activity"></span></div><h3>A real activity log</h3><p>Uploads, shares, revocations, accesses and anchoring results are recorded by the server and persisted.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt" id="how">
+        <div class="container">
+          <div class="section-head"><span class="kicker">How it works</span><h2>Three steps, each one checkable.</h2></div>
+          <div class="steps">
+            <div class="step on"><h3>Upload</h3><p>Your browser hashes the file, the server re-hashes it and rejects any mismatch, then encrypts and pins it.</p></div>
+            <div class="step"><h3>Anchor</h3><p>Send one transaction from your wallet. The server verifies the receipt and event over RPC before marking it anchored.</p></div>
+            <div class="step"><h3>Share and verify</h3><p>Send an expiring link. The recipient downloads, hashes locally and checks the chain without signing up.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="about">
+        <div class="container">
+          <div class="section-head"><span class="kicker">About and security</span><h2>The honest trust model.</h2><p>Credify is a convenience and integrity layer. It is not a trustless system, and it does not pretend to be.</p></div>
+          <div class="about-grid">
+            <div class="card yes"><h3>What you get</h3><ul>
+              <li><span data-icon="check"></span><span><strong>Encrypted at rest on IPFS.</strong> Files are AES-256-GCM ciphertext, and every read re-verifies the SHA-256 before serving.</span></li>
+              <li><span data-icon="check"></span><span><strong>Integrity and registration time.</strong> A matching on-chain record shows the exact bytes were registered by a wallet at a block time.</span></li>
+              <li><span data-icon="check"></span><span><strong>Access you control.</strong> Links expire, can be revoked, and every access is logged.</span></li>
+            </ul></div>
+            <div class="card no"><h3>What it is not</h3><ul>
+              <li><span data-icon="alert"></span><span><strong>Not end-to-end encrypted.</strong> The server holds the keys that wrap your file keys. Accounts, metadata and share permissions live in a Credify database.</span></li>
+              <li><span data-icon="alert"></span><span><strong>Not proof of authenticity.</strong> Anchoring does not show a document is genuine or that the registrant is a trusted issuer. Registration is first come, first served.</span></li>
+              <li><span data-icon="alert"></span><span><strong>Revocation has limits.</strong> It stops future access but cannot recall a copy already downloaded. Deleting a document does not erase its on-chain record.</span></li>
+            </ul></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt" id="contact">
+        <div class="container contact-grid">
+          <div class="section-head"><span class="kicker">Contact</span><h2>Questions or feedback?</h2><p>The form opens your email app with the message filled in. Nothing is sent from this page.</p></div>
+          <form class="card form" id="contact-form" novalidate>
+            <div class="field"><label for="c-name">Name</label><input class="input" id="c-name" name="name" autocomplete="name" required></div>
+            <div class="field"><label for="c-email">Your email</label><input class="input" id="c-email" name="email" type="email" autocomplete="email" required></div>
+            <div class="field"><label for="c-msg">Message</label><textarea class="input" id="c-msg" name="message" required></textarea></div>
+            <div class="field-error" id="c-err" role="alert" hidden></div>
+            <button class="btn primary" type="submit" id="c-send">Open in email app</button>
+            <p class="muted" id="c-off" hidden>A contact address has not been configured on this server, so this form is disabled.</p>
+          </form>
+        </div>
+      </section>
+
+      <section class="cta">
+        <div class="container">
+          <h2>Put your documents on a verifiable footing.</h2>
+          <p>Create an account, link a wallet when you are ready, and anchor your first document in minutes.</p>
+          <a class="btn primary lg" href="#/signup" data-guest>Get started</a>
+          <a class="btn primary lg" href="#/app" data-member hidden>Open your vault</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer"><div class="container footer-in">
+      <a class="logo" href="#/"><span class="logo-mark" data-icon="shield"></span>Credify</a>
+      <span>Anchoring proves integrity and registration time, not authenticity.</span>
+      <nav aria-label="Footer"><a href="#/features">Features</a> &nbsp;·&nbsp; <a href="#/about">About</a> &nbsp;·&nbsp; <a href="#/contact">Contact</a></nav>
+    </div></footer>
+  </template>
+</body>
+</html>

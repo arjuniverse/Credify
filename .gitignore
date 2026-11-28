@@ -1,0 +1,11 @@
+node_modules/
+.env
+data/
+*.db
+*.db-wal
+*.db-shm
+chain/artifacts/
+chain/cache/
+chain/typechain-types/
+chain/node_modules/
+.DS_Store
