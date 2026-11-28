@@ -100,4 +100,4 @@ server/   Express API (routes/, crypto, db, chain, pinata, tests/)
 public/   index.html, styles.css, ES modules (api.js, wallet.js, ui.js, app.js)
 chain/    Hardhat project: CredifyRegistry.sol, tests, deploy script
 ```
-# Credify
+
